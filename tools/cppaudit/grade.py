@@ -39,7 +39,7 @@ s_add_record.reject_if_file_changed('tools/settings/unittest_delete_record.cc',
 s_add_record.reject_if_file_changed('tools/settings/unittest_get_records.cc',
                          'c41d28c429642a414c2f6b076afc9373ef4f55f2565bbdafa2c31adb57eb57fb')
 s_add_record.reject_if_file_changed('tools/settings/unittest_get_report.cc',
-                         '1615bc8ff4a55ccfc72e0b64a205459c69465e9ca645b7270a042eb793974675')
+                         '5876716f51f04eb1eb5f11ef2f1f4aab1449f56763d9867eb1e74d56ef1e19d9')
 s_add_record.reject_if_file_changed('tools/settings/unittest_load_from_file.cc',
                          'dcb85f42b76052c54e1b33c81ed93596440fe1ae493e7bf22e6a9e8ec54e547e')
 s_add_record.reject_if_file_changed('tools/settings/unittest_write_to_file.cc',
