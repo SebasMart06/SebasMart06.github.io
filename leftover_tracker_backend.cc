@@ -22,6 +22,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 1. Use the accessor/getter function for date from the
   // LeftoverRecord class object to get the date and store it in the date
   // string declared above.
+  date = record.GetDate();
   writer->String(date.c_str());
 
   writer->String(kFileDataMeal);  // DO NOT MODIFY
@@ -29,6 +30,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 2. Use the accessor/getter function for meal from the
   // LeftoverRecord class object to get the meal and store it in the meal
   // string declared above.
+  meal = record.GetMeal();
   writer->String(meal.c_str());
 
   writer->String(kFileDataFoodName);  // DO NOT MODIFY
@@ -36,6 +38,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 3. Use the accessor/getter function for food name from the
   // LeftoverRecord class object to get the food name and store it in the
   // food_name string declared above.
+  food_name = record.GetFoodName();
   writer->String(food_name.c_str());
 
   writer->String(kFileDataQtyInOz);  // DO NOT MODIFY
@@ -43,6 +46,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 4. Use the accessor/getter function for quantity from the
   // LeftoverRecord class object to get the quantity and store it in the
   // quantity variable declared above.
+  quantity = record.GetQuantityInOz();
   writer->Double(quantity);
 
   writer->String(kFileDataLeftoverReason);  // DO NOT MODIFY
@@ -50,6 +54,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 5. Use the accessor/getter function for leftover reason from the
   // LeftoverRecord class object to get the leftover reason and store it in
   // the leftover_reason string declared above.
+  leftover_reason = record.GetLeftoverReason();
   writer->String(leftover_reason.c_str());
 
   writer->String(kFileDataFoodDisposalMechanism);  // DO NOT MODIFY
@@ -57,6 +62,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 6. Use the accessor/getter function for disposal mechanism from the
   // LeftoverRecord class object to get the disposal mechanism and store it
   // in the disposal_mechanism string declared above.
+  disposal_mechanism = record.GetDisposalMechanism();
   writer->String(disposal_mechanism.c_str());
 
   writer->String(kFileDataCost);  // DO NOT MODIFY
@@ -64,6 +70,7 @@ void SerializeLeftoverRecordToJSON(
   // TODO 7. Use the accessor/getter function for cost from the
   // LeftoverRecord class object to get the cost and store it in the cost
   // variable declared above.
+  cost = record.GetCost();
   writer->Double(cost);
 
   writer->EndObject();
@@ -86,6 +93,7 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    *  object as follows: `json_obj[kFileDataMeal].GetString()`.
    *  Use that as a function  argument for the mutator that you'll call.
    */
+  record.SetMeal(json_obj[kFileDataMeal].GetString());
 
   /* TODO 3. Use the mutator/setter function for food name from the
    * LeftoverRecord class to set the food name in `record` object. You can
@@ -93,6 +101,7 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    * `json_obj[kFileDataFoodDataName].GetString()`. Use that as a function
    * argument for the mutator that you'll call.
    */
+  record.SetFoodName(json_obj[kFileDataFoodName].GetString());
 
   /* TODO 4. Use the mutator/setter function for quantity from the
    * LeftoverRecord class to set the quantity in `record` object. You can get
@@ -100,6 +109,7 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    * `json_obj[kFileDataQtyInOz].GetDouble()`. Use that as an function  argument
    * for the mutator that you'll call.
    */
+  record.SetQuantityInOz(json_obj[kFileDataQtyInOz].GetDouble());
 
   /* TODO 5. Use the mutator/setter function for leftover reason from the
    * LeftoverRecord class to set the leftover reason in `record` object. You
@@ -107,6 +117,7 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    * `json_obj[kFileDataLeftoverReason].GetString()`. Use that as a function
    * argument for the mutator that you'll call.
    */
+  record.SetLeftoverReason(json_obj[kFileDataLeftoverReason].GetString());
 
   /* TODO 6. Use the mutator/setter function for disposal mechanism from the
    * LeftoverRecord class to set the disposal mechanism in `record` object.
@@ -114,12 +125,15 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    * `json_obj[kFileDataFoodDisposalMechanism].GetString()`. Use that as an
    * function argument for the mutator that you'll call.
    */
+  record.SetDisposalMechanism(json_obj[kFileDataFoodDisposalMechanism].GetString());
 
   /* TODO 7. Use the mutator/setter function for cost from the LeftoverRecord
    *  class to set the cost in `record` object. You can get the cost from the
    * JSON object as follows: `json_obj[kFileDataCost].GetDouble()`. Use that as
    * an function  argument for the mutator that you'll call.
    */
+  record.SetCost(json_obj[kFileDataCost].GetDouble());
+
   return record;
 }
 
@@ -133,42 +147,49 @@ crow::json::wvalue LeftoverRecordToCrowJSON(const LeftoverRecord& record) {
   // TODO 1. Use the accessor/getter function for date from the
   // LeftoverRecord class object to get the date and store it in the date
   // string declared above.
+  date = record.GetDate();
   record_json[kWebDataDate] = date;
 
   std::string meal;
   // TODO 2. Use the accessor/getter function for meal from the
   // LeftoverRecord class object to get the meal and store it in the meal
   // string declared above.
+  meal = record.GetMeal();
   record_json[kWebDataMeal] = meal;
 
   std::string food_name;
   // TODO 3. Use the accessor/getter function for food name from the
   // LeftoverRecord class object to get the food name and store it in the
   // food_name string declared above.
+  food_name = record.GetFoodName();
   record_json[kWebDataFoodName] = food_name;
 
   double quantity;
   // TODO 4. Use the accessor/getter function for quantity from the
   // LeftoverRecord class object to get the quantity and store it in the
   // quantity variable declared above.
+  quantity = record.GetQuantityInOz();
   record_json[kWebDataQtyInOz] = quantity;
 
   std::string leftover_reason;
   // TODO 5. Use the accessor/getter function for leftover reason from the
   // LeftoverRecord class object to get the leftover reason and store it in
   // the leftover_reason string declared above.
+  leftover_reason = record.GetLeftoverReason();
   record_json[kWebDataLeftoverReason] = leftover_reason;
 
   std::string disposal_mechanism;
   // TODO 6. Use the accessor/getter function for disposal mechanism from the
   // LeftoverRecord class object to get the disposal mechanism and store it
   // in the disposal_mechanism string declared above.
+  disposal_mechanism = record.GetDisposalMechanism();
   record_json[kWebDataDisposalMechanism] = disposal_mechanism;
 
   double cost;
   // TODO 7. Use the accessor/getter function for cost from the
   // LeftoverRecord class object to get the cost and store it in the cost
   // variable declared above.
+  cost = record.GetCost();
   record_json[kWebDataCost] = cost;
 
   return record_json;
@@ -374,14 +395,12 @@ crow::json::wvalue LeftoverTrackerBackend::GetRecords() const {
 }
 
 crow::json::wvalue LeftoverTrackerBackend::GetLeftoverReport() const {
-  std::vector<LeftoverRecord> empty_records;
-  LeftoverReport generated_report(empty_records);
-  // had LeftoverReport generated_report; before ^
-  // TODO: Call the member function in the LeftoverTracker class, on the
+  LeftoverTracker tracker_;
+  LeftoverReport generated_report = tracker_.GetLeftoverReport();
+  // xTODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that generates a
   // LeftoverReport object using all the LeftoverRecords and returns it.
   // Store the returned value in the `generated_report` object declared above.
-
   return LeftoverReportToCrowJSON(generated_report);
 }
 

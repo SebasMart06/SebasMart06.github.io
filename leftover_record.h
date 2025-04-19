@@ -71,6 +71,15 @@ class LeftoverRecord {
     return cost_;
    }
 
+  bool operator==(const LeftoverRecord& other) const {
+    return date_ == other.date_ &&
+           meal_ == other.meal_ &&
+           food_name_ == other.food_name_ &&
+           qty_in_oz_ == other.qty_in_oz_ &&
+           leftover_reason_ == other.leftover_reason_ &&
+           disposal_mechanism_ == other.disposal_mechanism_ &&
+           cost_ == other.cost_;
+  }
 
   private:
    std::string date_;
