@@ -24,12 +24,14 @@ class LeftoverTracker {
   public:
   bool AddRecord(const LeftoverRecord &record) {
     if (std::find(leftover_records_.begin(), leftover_records_.end(), record) != leftover_records_.end()) {
-      return false; // Record already exists, don't add
+      return false;
     }
     leftover_records_.push_back(record);
-    return true; // Successfully added
+    return true;
   }
+
   // extra credit: bool DeleteRecord(const LeftoverRecord &record) {}
+  
   const std::vector<LeftoverRecord> &GetRecords() const {
     return leftover_records_;
   }

@@ -4,6 +4,7 @@
 
 #include "leftover_record.h"
 #include "leftover_report.h"
+#include "leftover_tracker.h"
 #include "server_utils/rapidjson/document.h"      // rapidjson's DOM-style API
 #include "server_utils/rapidjson/prettywriter.h"  // for stringify JSON
 #include "server_utils/rapidjson/rapidjson.h"
@@ -356,8 +357,8 @@ bool LeftoverTrackerBackend::WriteRecordsToJSONFile() const {
   rapidjson::Writer<rapidjson::StringBuffer> writer(ss);
   writer.StartArray();
 
-  LeftoverTracker leftover_tracker_;
-  const std::vector<LeftoverRecord>& records = leftover_tracker_.GetRecords();
+  // LeftoverTracker leftover_tracker_;
+  const std::vector<LeftoverRecord>& records = leftover_records_.GetRecords();
   // TODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that returns all
   // the LeftoverRecord objects. Store the returned records in the vector
@@ -387,8 +388,7 @@ crow::json::wvalue LeftoverTrackerBackend::AddRecord(
   // member object that you added in leftover_tracker.h, that adds a
   // `record` and returns the status of the add operation as a bool. Store the
   // returned value in the bool declared above.
-  LeftoverTracker leftover_tracker_;
-  add_result = leftover_tracker_.AddRecord(record);
+  add_result = leftover_records_.AddRecord(record);
   status[kStatusSuccess] = add_result;
 
   return status;
@@ -416,8 +416,8 @@ crow::json::wvalue LeftoverTrackerBackend::GetRecords() const {
   // the LeftoverRecord objects. Store the returned records in the vector
   // declared above. Also change the data type of the records vector to `const
   // std::vector<LeftoverRecord>&`.
-  LeftoverTracker leftover_tracker_;
-  const std::vector<LeftoverRecord>& records = leftover_tracker_.GetRecords();
+  // LeftoverTracker leftover_tracker_;
+  const std::vector<LeftoverRecord>& records = leftover_records_.GetRecords();
 
   crow::json::wvalue records_json({});
   records_json[kNumRecords] = records.size();
@@ -431,8 +431,8 @@ crow::json::wvalue LeftoverTrackerBackend::GetRecords() const {
 }
 
 crow::json::wvalue LeftoverTrackerBackend::GetLeftoverReport() const {
-  LeftoverTracker leftover_tracker_;
-  LeftoverReport generated_report = leftover_tracker_.GetLeftoverReport();
+  // LeftoverTracker leftover_tracker_;
+  LeftoverReport generated_report = leftover_records_.GetLeftoverReport();
   // xTODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that generates a
   // LeftoverReport object using all the LeftoverRecords and returns it.
