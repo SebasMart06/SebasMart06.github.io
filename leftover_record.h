@@ -22,7 +22,7 @@ class LeftoverRecord {
   // ===============================================================
  public:
 
-   LeftoverRecord::LeftoverRecord()
+   LeftoverRecord()
    : date_(""), meal_(""), food_name_(""), qty_in_oz_(0.0),
      leftover_reason_(""), disposal_mechanism_(""), cost_(0.0) {}
    
