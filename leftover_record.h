@@ -51,7 +51,7 @@ class LeftoverRecord {
  
    std::string GetDate() const {
     return date_;
-   };
+   }
    std::string GetMeal() const {
     return meal_;
    }

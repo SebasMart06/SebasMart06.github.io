@@ -79,6 +79,7 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    *  object as follows: `json_obj[kFileDataDate].GetString()`.
    *  Use that as a function  argument for the mutator that you'll call.
    */
+  record.SetDate(json_obj[kFileDataDate].GetString());
 
   /* TODO 2. Use the mutator/setter function for meal from the LeftoverRecord
    *  class to set the meal in `record` object. You can get the meal from JSON
