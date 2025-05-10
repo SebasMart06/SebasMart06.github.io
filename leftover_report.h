@@ -88,21 +88,34 @@ class LeftoverReport {
     }
 
     // Suggested strategies
+    //Buy less food, Cook small servings, Recycle left overs, Donate before the expiration
+
     if (!most_common_leftover_reasons_.empty()) {
-      suggested_strategies_to_reduce_leftovers_.push_back("Adjust portion sizes based on common leftover reasons.");
-    }
-
-    if (!most_common_disposal_mechanisms_.empty()) {
-      suggested_strategies_to_reduce_leftovers_.push_back("Improve storage, donation, or composting methods.");
-    }
-
-    if (total_cost_of_leftovers_ > 100.0) {
-      suggested_strategies_to_reduce_leftovers_.push_back("Review costly meals and reduce wasteful prep.");
-    }
-
+      for (const std::string& reason : most_common_leftover_reasons_) {
+          if (reason == "Tastes bad") {
+              suggested_strategies_to_reduce_leftovers_.push_back("Buy less food");
+              suggested_strategies_to_reduce_leftovers_.push_back("Recycle leftovers");
+          } 
+          if (reason == "Too much leftovers") {
+              suggested_strategies_to_reduce_leftovers_.push_back("Buy less food");
+              suggested_strategies_to_reduce_leftovers_.push_back("Cook small servings");
+              suggested_strategies_to_reduce_leftovers_.push_back("Recycle leftovers");
+          } 
+          if (reason == "Expired") {
+            suggested_strategies_to_reduce_leftovers_.push_back("Donate before the expiration");
+          } else {
+              suggested_strategies_to_reduce_leftovers_.push_back("Recycle leftovers");
+          }
+      }
+  }
+  
+    
     if (suggested_strategies_to_reduce_leftovers_.empty()) {
       suggested_strategies_to_reduce_leftovers_.push_back("Leftover waste is minimal. No action needed.");
     }
+    
+    
+    
   }
 
   // Getters

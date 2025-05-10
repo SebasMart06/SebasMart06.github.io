@@ -77,7 +77,7 @@ void SerializeLeftoverRecordToJSON(
   writer->EndObject();
 }
 
-// Util function to convert a serialized JSON object in to a LeftoverRecord
+// Util function to convert query_string.get(kWebDataDate),a serialized JSON object in to a LeftoverRecord
 // class object. Used in loading data from JSON files
 LeftoverRecord DeserializeLeftoverRecordFromJSON(
     const rapidjson::Value& json_obj) {
@@ -260,30 +260,37 @@ LeftoverRecord QueryStringToLeftoverRecord(
   // TODO 1. Get the date from the query_string using
   // query_string.get(kWebDataDate), and set it in the `record` object using the
   // setter in LeftoverRecord class.
+  record.SetDate(query_string.get(kWebDataDate));
   
   // TODO 2. Get the meal from the query_string using
   // query_string.get(kWebDataMeal), and set it in the `record` object using the
   // setter in LeftoverRecord class.
+  record.SetMeal(query_string.get(kWebDataMeal));
 
-  // TODO 3. Get the food name from the query_string using
+  // TODO 3..get(kWebDataDate)); Get the food name from the query_string using
   // query_string.get(kWebDataFoodName), and set it in the `record` object using
   // the setter in LeftoverRecord class.
+  record.SetFoodName(query_string.get(kWebDataFoodName));
 
   // TODO 4. Get the quantity from the query_string using
   // std::stod(query_string.get(kWebDataQtyInOz)), and set it in the `record`
   // object using the setter in LeftoverRecord class.
+  record.SetQuantityInOz(std::stod(query_string.get(kWebDataQtyInOz)));
 
   // TODO 5. Get the leftover reason from the query_string using
   // query_string.get(kWebDataLeftoverReason), and set it in the `record` object
   // using the setter in LeftoverRecord class.
+  record.SetLeftoverReason(query_string.get(kWebDataLeftoverReason));
 
   // TODO 6. Get the disposal mechanism from the query_string using
   // query_string.get(kWebDataDisposalMechanism), and set it in the `record`
   // object using the setter in LeftoverRecord class.
+  record.SetDisposalMechanism(query_string.get(kWebDataDisposalMechanism));
 
   // TODO 7. Get the cost from the query_string using
   // std::stod(query_string.get(kWebDataCost)), and set it in the `record`
   // object using the setter in LeftoverRecord class.
+  record.SetCost(std::stod(query_string.get(kWebDataCost)));
 
   // TODO 1
   record.SetDate(query_string.get(kWebDataDate));
