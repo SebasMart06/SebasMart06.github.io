@@ -342,14 +342,12 @@ bool LeftoverTrackerBackend::LoadRecordsFromJSONFile() {
     return false;
   }
 
-  // my class object
-  LeftoverTracker rec;
   for (rapidjson::Value::ConstValueIterator itr = doc.Begin(); itr != doc.End();
        ++itr) {
     LeftoverRecord record = DeserializeLeftoverRecordFromJSON(*itr);
     // TODO: Call the member function in the LeftoverTracker class to add a
     // `record`
-    rec.AddRecord(record);
+    leftover_tracker_.AddRecord(record);
   }
 
   records_file.close();
