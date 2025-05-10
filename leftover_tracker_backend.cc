@@ -206,7 +206,7 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns all
   // the most common disposal mechanisms as a vector of strings. Store the
   // result in the vector declared above.
-  most_common_disposal_mechanisms = report.MostCommonDisposalMechanisms();
+  most_common_disposal_mechanisms = report.GetMostCommonDisposalMechanisms();
   report_json[kWebReportDataCommonDisposalMechanism] =
       most_common_disposal_mechanisms;
 
@@ -214,14 +214,14 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns all
   // the most common leftovers as a vector of strings. Store the result in
   // the vector declared above.
-  most_common_leftovers = report.MostCommonLeftover();
+  most_common_leftovers = report.GetMostCommonLeftover();
   report_json[kWebReportDataCommonLeftOver] = most_common_leftovers;
 
   std::vector<std::string> most_common_leftover_reasons{};
   // TODO: Call the member function of LeftoverReport class that returns all
   // the most commonwastage reasons as a vector of strings. Store the result in
   // the vector declared above.
-  most_common_leftover_reasons = report.MostCommonLeftoverReasons();
+  most_common_leftover_reasons = report.GetMostCommonLeftoverReasons();
   report_json[kWebReportDataCommonLeftOverReason] =
       most_common_leftover_reasons;
 
@@ -229,7 +229,7 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns all
   // the most costly waste producing meals as a vector of strings. Store the
   // result in the vector declared above.
-  most_costly_leftover_producing_meals = report.MostCostlyLeftoverProducingMeals();
+  most_costly_leftover_producing_meals = report.GetMostCostlyLeftoverProducingMeals();
   report_json[kWebReportDataMostLeftOverProducingMeal] =
       most_costly_leftover_producing_meals;
 
@@ -237,7 +237,7 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns all
   // the suggested strategies as a vector of strings. Store the result in the
   // vector declared above.
-  suggested_strategies_to_reduce_leftover = report.SuggestLeftoverReductionStrategies();
+  suggested_strategies_to_reduce_leftover = report.GetSuggestLeftoverReductionStrategies();
   report_json[kWebReportDataSuggestedReductLeftover] =
       suggested_strategies_to_reduce_leftover;
 
@@ -245,7 +245,7 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns the
   // total cost of leftovers as a double. Store the result in the double
   // declared.
-  total_cost_of_leftover = report.TotalCostOfLeftover();
+  total_cost_of_leftover = report.GetTotalCostOfLeftover();
   report_json[kWebReportDataLeftOverCost] = total_cost_of_leftover;
 
   return report_json;
@@ -364,14 +364,13 @@ bool LeftoverTrackerBackend::WriteRecordsToJSONFile() const {
   rapidjson::Writer<rapidjson::StringBuffer> writer(ss);
   writer.StartArray();
 
-  // LeftoverTracker leftover_tracker_;
-  const std::vector<LeftoverRecord>& records = leftover_records_.GetRecords();
+  // LeftoverTracker records;
   // TODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that returns all
   // the LeftoverRecord objects. Store the returned records in the vector
   // declared above. Also change the data type of the records vector to `const
   // std::vector<LettoverRecord>&`.
-
+  const std::vector<LeftoverRecord>& records = leftover_tracker_.GetRecords();
 
   for (LeftoverRecord record : records) {
     SerializeLeftoverRecordToJSON(record, &writer);
@@ -395,7 +394,7 @@ crow::json::wvalue LeftoverTrackerBackend::AddRecord(
   // member object that you added in leftover_tracker.h, that adds a
   // `record` and returns the status of the add operation as a bool. Store the
   // returned value in the bool declared above.
-  add_result = leftover_records_.AddRecord(record);
+  add_result = leftover_tracker_.AddRecord(record);
   status[kStatusSuccess] = add_result;
 
   return status;
@@ -418,13 +417,14 @@ crow::json::wvalue LeftoverTrackerBackend::DeleteRecord(
 }
 
 crow::json::wvalue LeftoverTrackerBackend::GetRecords() const {
+  std::vector<LeftoverRecord> records;
+  
   // TODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that returns all
   // the LeftoverRecord objects. Store the returned records in the vector
   // declared above. Also change the data type of the records vector to `const
   // std::vector<LeftoverRecord>&`.
-  // LeftoverTracker leftover_tracker_;
-  const std::vector<LeftoverRecord>& records = leftover_records_.GetRecords();
+  records = leftover_tracker_.GetRecords();
 
   crow::json::wvalue records_json({});
   records_json[kNumRecords] = records.size();
@@ -439,7 +439,7 @@ crow::json::wvalue LeftoverTrackerBackend::GetRecords() const {
 
 crow::json::wvalue LeftoverTrackerBackend::GetLeftoverReport() const {
   // LeftoverTracker leftover_tracker_;
-  LeftoverReport generated_report = leftover_records_.GetLeftoverReport();
+  LeftoverReport generated_report = leftover_tracker_.GetLeftoverReport();
   // xTODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that generates a
   // LeftoverReport object using all the LeftoverRecords and returns it.
