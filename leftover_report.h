@@ -8,10 +8,11 @@
 // Email: <Your csu.fullerton.edu email>
 // GitHub Username: <Your GitHub username>
 
-#include <vector>
+#include <algorithm>
 #include <string>
 #include <unordered_map>
-#include <algorithm>
+#include <vector>
+
 #include "leftover_record.h"
 
 class LeftoverReport {
@@ -27,9 +28,7 @@ class LeftoverReport {
  public:
   // Constructor
   LeftoverReport(const std::vector<LeftoverRecord> &leftover_records)
-      : leftover_records_(leftover_records),
-        total_cost_of_leftovers_(0.0) {
-
+      : leftover_records_(leftover_records), total_cost_of_leftovers_(0.0) {
     std::unordered_map<std::string, int> food_counts;
     std::unordered_map<std::string, double> meal_costs;
     std::unordered_map<std::string, int> reason_counts;
@@ -88,34 +87,50 @@ class LeftoverReport {
     }
 
     // Suggested strategies
-    //Buy less food, Cook small servings, Recycle left overs, Donate before the expiration
-    for (const std::string& reason : most_common_leftover_reasons_) {
+    // Buy less food, Cook small servings, Recycle left overs, Donate before the
+    // expiration
+    for (const std::string &reason : most_common_leftover_reasons_) {
       if (reason == "Expired") {
-        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(), suggested_strategies_to_reduce_leftovers_.end(), "Donate before expiration") == suggested_strategies_to_reduce_leftovers_.end()) {
-          suggested_strategies_to_reduce_leftovers_.push_back("Donate before expiration");
+        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(),
+                      suggested_strategies_to_reduce_leftovers_.end(),
+                      "Donate before expiration") ==
+            suggested_strategies_to_reduce_leftovers_.end()) {
+          suggested_strategies_to_reduce_leftovers_.push_back(
+              "Donate before expiration");
         }
-      }
-      else if (reason == "Tastes bad") {
-        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(), suggested_strategies_to_reduce_leftovers_.end(), "Buy less food") == suggested_strategies_to_reduce_leftovers_.end()) {
+      } else if (reason == "Tastes bad") {
+        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(),
+                      suggested_strategies_to_reduce_leftovers_.end(),
+                      "Buy less food") ==
+            suggested_strategies_to_reduce_leftovers_.end()) {
           suggested_strategies_to_reduce_leftovers_.push_back("Buy less food");
         }
-      } 
-      else if (reason == "Too much left overs") {
-        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(), suggested_strategies_to_reduce_leftovers_.end(), "Buy less food") == suggested_strategies_to_reduce_leftovers_.end()) {
+      } else if (reason == "Too much left overs") {
+        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(),
+                      suggested_strategies_to_reduce_leftovers_.end(),
+                      "Buy less food") ==
+            suggested_strategies_to_reduce_leftovers_.end()) {
           suggested_strategies_to_reduce_leftovers_.push_back("Buy less food");
         }
-        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(), suggested_strategies_to_reduce_leftovers_.end(), "Cook small servings") == suggested_strategies_to_reduce_leftovers_.end()) {
-          suggested_strategies_to_reduce_leftovers_.push_back("Cook small servings");
+        if (std::find(suggested_strategies_to_reduce_leftovers_.begin(),
+                      suggested_strategies_to_reduce_leftovers_.end(),
+                      "Cook small servings") ==
+            suggested_strategies_to_reduce_leftovers_.end()) {
+          suggested_strategies_to_reduce_leftovers_.push_back(
+              "Cook small servings");
         }
       }
-  }
-  if (most_common_leftover_reasons_.size() && std::find(most_common_leftover_reasons_.begin(), most_common_leftover_reasons_.end(), "Expired") == most_common_leftover_reasons_.end()) {
-    suggested_strategies_to_reduce_leftovers_.push_back("Recycle left overs");
-  }
-    
+    }
+    if (most_common_leftover_reasons_.size() &&
+        std::find(most_common_leftover_reasons_.begin(),
+                  most_common_leftover_reasons_.end(),
+                  "Expired") == most_common_leftover_reasons_.end()) {
+      suggested_strategies_to_reduce_leftovers_.push_back("Recycle left overs");
+    }
   }
 
   // Getters
+
   std::vector<std::string> GetMostCommonLeftover() const {
     return most_common_leftover_;
   }
@@ -124,9 +139,7 @@ class LeftoverReport {
     return most_costly_leftover_producing_meals_;
   }
 
-  double GetTotalCostOfLeftover() const {
-    return total_cost_of_leftovers_;
-  }
+  double GetTotalCostOfLeftover() const { return total_cost_of_leftovers_; }
 
   std::vector<std::string> GetMostCommonLeftoverReasons() const {
     return most_common_leftover_reasons_;

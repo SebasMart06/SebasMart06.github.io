@@ -77,8 +77,9 @@ void SerializeLeftoverRecordToJSON(
   writer->EndObject();
 }
 
-// Util function to convert query_string.get(kWebDataDate),a serialized JSON object in to a LeftoverRecord
-// class object. Used in loading data from JSON files
+// Util function to convert query_string.get(kWebDataDate),a serialized JSON
+// object in to a LeftoverRecord class object. Used in loading data from JSON
+// files
 LeftoverRecord DeserializeLeftoverRecordFromJSON(
     const rapidjson::Value& json_obj) {
   LeftoverRecord record;
@@ -126,7 +127,8 @@ LeftoverRecord DeserializeLeftoverRecordFromJSON(
    * `json_obj[kFileDataFoodDisposalMechanism].GetString()`. Use that as an
    * function argument for the mutator that you'll call.
    */
-  record.SetDisposalMechanism(json_obj[kFileDataFoodDisposalMechanism].GetString());
+  record.SetDisposalMechanism(
+      json_obj[kFileDataFoodDisposalMechanism].GetString());
 
   /* TODO 7. Use the mutator/setter function for cost from the LeftoverRecord
    *  class to set the cost in `record` object. You can get the cost from the
@@ -229,7 +231,8 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns all
   // the most costly waste producing meals as a vector of strings. Store the
   // result in the vector declared above.
-  most_costly_leftover_producing_meals = report.GetMostCostlyLeftoverProducingMeals();
+  most_costly_leftover_producing_meals =
+      report.GetMostCostlyLeftoverProducingMeals();
   report_json[kWebReportDataMostLeftOverProducingMeal] =
       most_costly_leftover_producing_meals;
 
@@ -237,7 +240,8 @@ crow::json::wvalue LeftoverReportToCrowJSON(const LeftoverReport& report) {
   // TODO: Call the member function of LeftoverReport class that returns all
   // the suggested strategies as a vector of strings. Store the result in the
   // vector declared above.
-  suggested_strategies_to_reduce_leftover = report.GetSuggestLeftoverReductionStrategies();
+  suggested_strategies_to_reduce_leftover =
+      report.GetSuggestLeftoverReductionStrategies();
   report_json[kWebReportDataSuggestedReductLeftover] =
       suggested_strategies_to_reduce_leftover;
 
@@ -261,7 +265,7 @@ LeftoverRecord QueryStringToLeftoverRecord(
   // query_string.get(kWebDataDate), and set it in the `record` object using the
   // setter in LeftoverRecord class.
   record.SetDate(query_string.get(kWebDataDate));
-  
+
   // TODO 2. Get the meal from the query_string using
   // query_string.get(kWebDataMeal), and set it in the `record` object using the
   // setter in LeftoverRecord class.
@@ -408,7 +412,7 @@ crow::json::wvalue LeftoverTrackerBackend::DeleteRecord(
   // member object that you added in leftovere_tracker.h, that deletes
   // `record` and returns the status of the delete operation as a bool. Store
   // the returned value in the bool declared above.
-  //extra credit
+  // extra credit
   status[kStatusSuccess] = delete_result;
 
   return status;
@@ -416,7 +420,7 @@ crow::json::wvalue LeftoverTrackerBackend::DeleteRecord(
 
 crow::json::wvalue LeftoverTrackerBackend::GetRecords() const {
   std::vector<LeftoverRecord> records;
-  
+
   // TODO: Call the member function in the LeftoverTracker class, on the
   // member object that you added in leftover_tracker.h, that returns all
   // the LeftoverRecord objects. Store the returned records in the vector

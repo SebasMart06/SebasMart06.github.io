@@ -9,6 +9,7 @@
 // <Your GitHub username>
 
 #include <vector>
+
 #include "leftover_report.h"
 
 class LeftoverTracker {
@@ -21,9 +22,10 @@ class LeftoverTracker {
   // Pass objects by const reference when appropriate.
   // Remember that std::string is an object!
   // ===============================================================
-  public:
+ public:
   bool AddRecord(const LeftoverRecord &record) {
-    if (std::find(leftover_records_.begin(), leftover_records_.end(), record) != leftover_records_.end()) {
+    if (std::find(leftover_records_.begin(), leftover_records_.end(), record) !=
+        leftover_records_.end()) {
       return false;
     }
     leftover_records_.push_back(record);
@@ -31,7 +33,6 @@ class LeftoverTracker {
   }
 
   // extra credit: bool DeleteRecord(const LeftoverRecord &record) {}
-  
   const std::vector<LeftoverRecord> &GetRecords() const {
     return leftover_records_;
   }
@@ -39,7 +40,7 @@ class LeftoverTracker {
     return LeftoverReport(leftover_records_);
   }
 
-  private:
+ private:
   std::vector<LeftoverRecord> leftover_records_;
 };
 
